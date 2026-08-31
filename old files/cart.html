@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Bag | Mystique Boutique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        .cart-page {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+            padding: 80px 0;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 25px;
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-fast);
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-item-img {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-header h3 {
+            font-size: 1.4rem;
+        }
+
+        .item-meta {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border-color);
+            background: white;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            color: #A52A2A;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding-left: 20px;
+        }
+
+        .order-summary {
+            background: var(--bg-white);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .order-summary h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-green);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .summary-row.total {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-green);
+        }
+
+        .coupon-section {
+            margin-top: 30px;
+        }
+
+        .coupon-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--champagne-gold);
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header" id="header">
+        <div class="container header-container">
+            <div class="header-left" style="display: flex; align-items: center; gap: 25px;">
+                <a href="index.html" class="back-home-btn"
+                        style="color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s;"><i
+                            class="fas fa-chevron-left"></i>Back</a>
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.png" alt="Mystique Boutique" class="brand-logo">
+                </a>
+            </div>
+            <div class="header-right">
+                <p class="uppercase font-body" style="font-size: 0.8rem; letter-spacing: 2px;">
+                    Shopping Bag</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="cart-content-root">
+            <!-- Content injected -->
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container text-center">
+            <p>&copy; 2024 Mystique Boutique. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', renderCart);
+
+        function renderCart() {
+            const root = document.getElementById('cart-content-root');
+            const items = window.cartManager.items;
+
+            if (items.length === 0) {
+                root.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h2>Your bag is empty</h2>
+                        <p>Discover our latest royal collections and fill it with elegance.</p>
+                        <a href="category.html" class="btn btn-primary mt-30">Shop Collections</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 999 ? 0 : 150;
+            const taxes = subtotal * 0.12; // 12% GST
+
+            root.innerHTML = `
+                <div class="cart-page">
+                    <div class="cart-items-list">
+                        <h2 class="mb-30">Bag (${items.length} items)</h2>
+                        ${items.map(item => `
+                            <div class="cart-item">
+                                <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                                <div class="cart-item-info">
+                                    <div class="cart-item-header">
+                                        <h3>${item.name}</h3>
+                                        <strong>₹${(item.price * item.quantity).toLocaleString()}</strong>
+                                    </div>
+                                    <p class="item-meta">${item.subcategory} | ${item.material}</p>
+                                    <div class="qty-controls">
+                                        <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
+                                        <span>${item.quantity}</span>
+                                        <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                                        <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-summary">
+                        <h2>Summary</h2>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>₹${subtotal.toLocaleString()}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>${shipping === 0 ? 'FREE' : '₹' + shipping.toLocaleString()}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Estimated GST (12%)</span>
+                            <span>₹${taxes.toLocaleString()}</span>
+                        </div>
+                        <div class="coupon-section">
+                            <p class="mb-10">Have a Promo Code?</p>
+                            <div class="coupon-box">
+                                <input type="text" class="form-input" placeholder="CODE10">
+                                <button class="btn btn-gold btn-sm">Apply</button>
+                            </div>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Grand Total</span>
+                            <span>₹${(subtotal + shipping + taxes).toLocaleString()}</span>
+                        </div>
+                        <a href="checkout.html" class="btn btn-primary mt-30 w-100" style="width: 100%; text-align: center;">Proceed to Checkout</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateQty(id, delta) {
+            window.cartManager.updateQuantity(id, delta);
+            renderCart();
+        }
+
+        function removeItem(id) {
+            window.cartManager.removeItem(id);
+            renderCart();
+        }
+    </script>
+</body>
+
+</html>

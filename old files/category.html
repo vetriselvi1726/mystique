@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collections | Mystique Boutique</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/components.css?v=2">
+    <link rel="stylesheet" href="css/animations.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .shop-page {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+
+        .filter-section {
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 25px;
+        }
+
+        .filter-section h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .filter-list li:hover {
+            color: var(--accent-gold);
+        }
+
+        .filter-list li input[type="checkbox"] {
+            accent-color: var(--primary-green);
+        }
+
+        .color-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .color-dot {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .shop-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .sort-dropdown select {
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            font-family: var(--font-body);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        /* Local override to keep simplified header sticky */
+        .main-header {
+            position: sticky !important;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition"></div>
+
+    <!-- Main Header (Simplified for Category) -->
+    <header class="main-header" id="header">
+        <div class="container header-container">
+            <div class="header-left">
+                <a href="index.html" class="back-link" style="color: white; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;"><i class="fas fa-chevron-left"></i> Home</a>
+            </div>
+            <div class="header-center">
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.png" alt="Mystique Boutique" class="brand-logo" style="height: 60px; width: auto;">
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="wishlist.html" class="header-icon">
+                    <i class="far fa-heart"></i>
+                    <span class="count" id="wishlist-count">0</span>
+                </a>
+                <a href="cart.html" class="header-icon" style="margin-left: 15px;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="count" id="cart-count">0</span>
+                </a>
+                <a href="login.html" class="header-icon" style="margin-left: 15px;"><i class="far fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="shop-page">
+            <!-- Sidebar -->
+            <aside class="filters-sidebar">
+                <div class="filter-section">
+                    <h3>Saree Material</h3>
+                    <ul class="filter-list">
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Cotton"> Cotton</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Silk"> Silk</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Banarasi"> Banarasi</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Linen"> Linen</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Tussar"> Tussar</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Tissue"> Tissue</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Kota"> Kota</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Kalamkari Silk"> Kalamkari Silk</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Kalamkari Cotton"> Kalamkari Cotton</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Mangalagiri Silk"> Mangalagiri Silk</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Mangalagiri Cotton"> Mangalagiri Cotton</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Khadi"> Khadi</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Chiffon"> Chiffon</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Georgette"> Georgette</label></li>
+                        <li><label style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><input
+                                    type="checkbox" value="Organza"> Organza</label></li>
+                    </ul>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Jewellery Type</h3>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" value="Antique"> Antique</li>
+                        <li><input type="checkbox" value="Temple"> Temple</li>
+                        <li><input type="checkbox" value="Necklace"> Necklace</li>
+                        <li><input type="checkbox" value="Bangles"> Bangles</li>
+                    </ul>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Color Filter</h3>
+                    <div class="color-dots">
+                        <div class="color-dot" style="background: #1B2A1E;" title="Green"></div>
+                        <div class="color-dot" style="background: #D4AF37;" title="Gold"></div>
+                        <div class="color-dot" style="background: #A52A2A;" title="Red"></div>
+                        <div class="color-dot" style="background: #FDFBF7;" title="Cream"></div>
+                        <div class="color-dot" style="background: #000000;" title="Black"></div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Price Range</h3>
+                    <input type="range" min="500" max="20000" value="20000" step="500" class="price-slider" id="price-range">
+                    <div class="price-labels">
+                        <span>₹500</span> - <span id="price-val">₹20,000</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <section class="shop-content">
+                <div class="shop-header">
+                    <div class="shop-title">
+                        <h2 id="category-title">All Collections</h2>
+                        <p id="product-count">80 Products</p>
+                    </div>
+                    <div class="sort-dropdown">
+                        <label>Sort By: </label>
+                        <select id="sort-by">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest Arrivals</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="category-products">
+                    <!-- Products injected by filters.js -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="images/icons/logo.png" alt="Mystique Boutique" class="brand-logo footer-logo">
+                </a>
+                <p>Curating the finest in modern Indian luxury fashion. Elegance in every thread.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="category.html">Collections</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Support</h3>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Exchange</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Join the Elite</h3>
+                <p>Subscribe to receive exclusive offers and styling tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Mystique Boutique. All Rights Reserved. Crafted with passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/filters.js"></script>
+</body>
+
+</html>

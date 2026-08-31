@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Heritage | Mystique Boutique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .about-hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/banners/about hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            color: white;
+            position: relative;
+            padding-bottom: 80px;
+            padding-right: 80px;
+        }
+
+        .back-home-btn:hover {
+            color: var(--accent-gold) !important;
+        }
+
+        .wall-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.15;
+            width: 500px;
+            pointer-events: none;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        /* Accordion Spaces Section */
+        .heritage-spaces-section {
+            padding: 120px 0;
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .spaces-header {
+            margin-bottom: 60px;
+        }
+
+        .spaces-header h2 {
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+        }
+
+        .accordion-spaces-container {
+            display: flex;
+            width: 100%;
+            height: 600px;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .space-panel {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+        }
+
+        .space-panel.active {
+            flex: 3;
+        }
+
+        .panel-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.3, 1);
+        }
+
+        .space-panel:hover .panel-bg {
+            transform: scale(1.05);
+        }
+
+        .panel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.4) 100%);
+            transition: opacity 0.8s ease;
+        }
+
+        .panel-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 500px;
+        }
+
+        .panel-number {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .panel-content h3 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            white-space: nowrap;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel-content p {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.3, 1) 0.1s;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .panel-content .btn {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.3, 1) 0.2s;
+            pointer-events: none;
+            padding: 10px 24px;
+            font-size: 0.85rem;
+            border-color: white;
+            color: white;
+        }
+
+        .panel-content .btn:hover {
+            background: white;
+            color: var(--primary-green);
+        }
+
+        /* Active panel states */
+        .space-panel.active .panel-content p {
+            opacity: 1;
+            transform: translateY(0);
+            height: auto;
+            margin-top: 10px;
+        }
+
+        .space-panel.active .panel-content .btn {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        @media (max-width: 992px) {
+            .accordion-spaces-container {
+                height: 500px;
+            }
+
+            .panel-content h3 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .accordion-spaces-container {
+                flex-direction: column;
+                height: auto;
+                gap: 20px;
+            }
+
+            .space-panel {
+                height: 300px;
+                flex: none;
+                width: 100%;
+            }
+
+            .space-panel.active {
+                flex: none;
+            }
+
+            .panel-content p {
+                opacity: 1;
+                transform: translateY(0);
+                height: auto;
+            }
+
+            .panel-content .btn {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+        }
+
+        /* Heritage Scroll Slider Section */
+        .heritage-slider-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--bg-cream);
+            color: var(--text-primary);
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .heritage-slider-container {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            width: 100%;
+            height: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 80px 40px 0 40px;
+            /* Offset for sticky header */
+            align-items: center;
+            gap: 80px;
+        }
+
+        .slider-text-panel {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+        }
+
+        .slider-text-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide-text-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: translateY(40px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-text-item:first-child {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-text-item h5 {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .slide-text-item h2 {
+            font-size: 3.2rem;
+            color: var(--primary-green);
+            margin-bottom: 25px;
+            line-height: 1.2;
+            font-family: var(--font-heading);
+        }
+
+        .slide-text-item p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+        }
+
+        .slider-image-panel {
+            position: relative;
+            height: 550px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 25px 25px 0 var(--accent-gold);
+            border: 1px solid var(--border-color);
+        }
+
+        .slider-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide-image-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.15);
+        }
+
+        .slide-image-item:first-child {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 992px) {
+            .heritage-slider-section {
+                height: auto;
+                padding: 100px 0 60px 0;
+            }
+
+            .heritage-slider-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding: 40px 20px;
+            }
+
+            .slider-text-panel {
+                height: auto;
+                min-height: 320px;
+            }
+
+            .slider-image-panel {
+                height: 400px;
+                box-shadow: 15px 15px 0 var(--accent-gold);
+            }
+
+            .slide-text-item h2 {
+                font-size: 2.2rem;
+            }
+
+            .slide-text-item p {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition"></div>
+
+    <!-- <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><img src="images/icons/logo.png" alt="Logo" class="brand-logo"></a>
+            <div class="header-right"><a href="index.html" class="header-icon"><i class="fas fa-times"></i></a></div>
+        </div>
+    </header> -->
+
+    <section class="about-hero">
+        <!-- <img src="images/icons/logo.png" alt="Wall Logo" class="wall-logo"> -->
+        <a href="index.html" class="back-home-btn" style="position: absolute; top: 40px; left: 40px; color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; z-index: 10; transition: color 0.3s;"><i class="fas fa-chevron-left"></i> Return To Home</a>
+        <a href="index.html" class="exit-btn"
+            style="position: absolute; top: 40px; right: 40px; color: white; font-size: 1.5rem; transition: 0.3s; z-index: 10;"><i
+                class="fas fa-times"></i></a>
+        <div class="hero-text-right" style="text-align: right;">
+            <h1 style="color: white; font-size: 5rem; line-height: 1.1; margin-bottom: 10px;">welcome</h1>
+            <p class="uppercase text-gold" style="letter-spacing: 5px; font-weight: 600;">EST. 2024</p>
+        </div>
+    </section>
+
+    <!-- Heritage Scroll Slider Section (Mirko Zorić Transition Effect) -->
+    <section class="heritage-slider-section">
+        <div class="heritage-slider-container">
+            <!-- Left: Text Slides -->
+            <div class="slider-text-panel">
+                <div class="slider-text-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="slide-text-item">
+                        <h5>01 / Our Roots</h5>
+                        <h2>Where Every Thread Tells a Story</h2>
+                        <p>Mystique Boutique was born from a passion for preserving the timeless artistry of Indian
+                            heritage. We believe that a saree is not just a garment, but a canvas of culture, and
+                            jewellery is more than an accessory—it is a piece of soul.</p>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slide-text-item">
+                        <h5>02 / Sourcing</h5>
+                        <h2>Artisanal Masterpieces</h2>
+                        <p>Our curation process is intimate. We travel directly to the heart of weaver clusters and
+                            remote artisanal villages to handpick textures, patterns, and designs that resonate with the
+                            modern woman who values tradition.</p>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="slide-text-item">
+                        <h5>03 / Legacy</h5>
+                        <h2>Timeless Silks & Gold</h2>
+                        <p>From the intricate threads of Banarasi silk to the divine symmetry of Kanchipuram weaves, our
+                            selections showcase authentic materials crafted by hand to last generations as cherished
+                            heirlooms.</p>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="slide-text-item">
+                        <h5>04 / Curation</h5>
+                        <h2>Heritage Jewelry</h2>
+                        <p>Each necklace, choker, and temple accent in our collection is selected to coordinate
+                            perfectly with our luxury silks, completing your look with absolute elegance and royal
+                            sophistication.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Image Slides -->
+            <div class="slider-image-panel">
+                <div class="slider-image-wrapper">
+                    <!-- Image 1 -->
+                    <div class="slide-image-item">
+                        <img src="images/products/banarasi_blue_17_0.jpeg" alt="Saree Artistry">
+                    </div>
+                    <!-- Image 2 -->
+                    <div class="slide-image-item">
+                        <img src="images/products/WhatsApp Image 2026-06-26 at 19.45.11.jpeg" alt="Artisanal Weaving">
+                    </div>
+                    <!-- Image 3 -->
+                    <div class="slide-image-item">
+                        <img src="images/products/WhatsApp Image 2026-06-26 at 19.45.12.jpeg" alt="Pure Silk Threads">
+                    </div>
+                    <!-- Image 4 -->
+                    <div class="slide-image-item">
+                        <img src="images/products/j.jpeg" alt="Heritage Jewels">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Spaces Section (Interactive Accordion) -->
+    <section class="heritage-spaces-section">
+        <div class="container">
+            <div class="spaces-header">
+                <!--<p class="uppercase text-gold text-center" style="letter-spacing: 3px; margin-bottom: 10px;">Showroom
+                </p>-->
+                <h2 class="text-center">Visit Our Store</h2>
+            </div>
+
+            <div class="accordion-spaces-container">
+                <!-- Panel 1 -->
+                <div class="space-panel active">
+                    <div class="panel-bg"
+                        style="background-image: url('images/products/banarasi_softy_5_0.jpeg');">
+                    </div>
+                    <div class="panel-overlay"></div>
+                    <div class="panel-content">
+                        <span class="panel-number">01</span>
+                        <h3>The Heritage Salon</h3>
+                        <p>Step into our flagship boutique designed to emulate the royal luxury of heritage palaces. A
+                            space where modern Indian fashion meets centuries of weaving tradition in a breathtaking
+                            architectural setting.</p>
+                        <a href="category.html" class="btn btn-outline">Explore space</a>
+                    </div>
+                </div>
+
+                <!-- Panel 2 -->
+                <div class="space-panel">
+                    <div class="panel-bg"
+                        style="background-image: url('images/products/WhatsApp Image 2026-06-26 at 19.45.16.jpeg');">
+                    </div>
+                    <div class="panel-overlay"></div>
+                    <div class="panel-content">
+                        <span class="panel-number">02</span>
+                        <h3>The Garden Pavilion</h3>
+                        <p>Designed for immersive luxury shopping. Surrounded by traditional Indian architectural arches
+                            and lush flora, a sanctuary where elegance is curated, and styling consultations are hosted.
+                        </p>
+                        <a href="category.html" class="btn btn-outline">Shop Sarees</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="images/icons/logo.png" alt="Mystique Boutique" class="brand-logo footer-logo">
+                </a>
+                <p>Curating the finest in modern Indian luxury fashion. Elegance in every thread.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="category.html">Collections</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Support</h3>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Exchange</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Join the Elite</h3>
+                <p>Subscribe to receive exclusive offers and styling tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Mystique Boutique. All Rights Reserved. Crafted with passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Heritage Scroll Slider Transitions Timeline
+            const sTextItems = gsap.utils.toArray('.slide-text-item');
+            const sImageItems = gsap.utils.toArray('.slide-image-item');
+
+            const scrollSliderTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.heritage-slider-section',
+                    start: 'top top',
+                    end: `+=${sTextItems.length * 100}%`,
+                    pin: true,
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            sTextItems.forEach((textItem, i) => {
+                if (i === 0) return;
+
+                const timePos = i;
+
+                // Outgoing transition (previous slide slides up/fades out slower and later)
+                scrollSliderTl.to(sTextItems[i - 1], {
+                    opacity: 0,
+                    y: -30,
+                    ease: 'power1.inOut',
+                    duration: 0.6
+                }, timePos - 0.5);
+
+                scrollSliderTl.to(sImageItems[i - 1], {
+                    opacity: 0,
+                    scale: 0.95,
+                    ease: 'power1.inOut',
+                    duration: 0.6
+                }, timePos - 0.5);
+
+                // Incoming transition (current slide slides in/fades in earlier for overlapping crossfade)
+                scrollSliderTl.to(textItem, {
+                    opacity: 1,
+                    y: 0,
+                    ease: 'power1.inOut',
+                    duration: 0.8
+                }, timePos - 0.75);
+
+                scrollSliderTl.to(sImageItems[i], {
+                    opacity: 1,
+                    scale: 1,
+                    ease: 'power1.inOut',
+                    duration: 0.8
+                }, timePos - 0.75);
+            });
+
+            // Interactive Accordion Spaces
+            const panels = document.querySelectorAll('.space-panel');
+            panels.forEach(panel => {
+                panel.addEventListener('mouseenter', () => {
+                    panels.forEach(p => p.classList.remove('active'));
+                    panel.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

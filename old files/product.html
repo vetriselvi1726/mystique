@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Mystique Boutique</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/components.css?v=2">
+    <link rel="stylesheet" href="css/animations.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-page {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            padding: 80px 0;
+            align-items: flex-start;
+        }
+
+        .product-gallery {
+            display: flex;
+            gap: 20px;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100px;
+        }
+
+        .thumb {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition-fast);
+        }
+
+        .thumb.active {
+            border-color: var(--accent-gold);
+        }
+
+        .main-image-display {
+            flex: 1;
+            height: 700px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-image-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details h4 {
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .product-details h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .desc-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .meta-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .meta-item strong {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .product-actions-btn {
+            display: flex;
+            gap: 20px;
+        }
+
+        .product-actions-btn .btn {
+            flex: 1;
+        }
+
+        .suggested-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Premium Quantity Selector Styling */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .quantity-label {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .qty-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .qty-input-wrapper:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .qty-btn {
+            width: 45px;
+            height: 45px;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .qty-btn:hover {
+            background: var(--champagne-gold);
+            color: var(--primary-green);
+        }
+
+        .qty-input {
+            width: 50px;
+            height: 45px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            -moz-appearance: textfield;
+        }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Product Rating Styles */
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rating-stars {
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            display: flex;
+            gap: 3px;
+        }
+
+        .rating-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+        }
+
+        /* Stock Status Styles */
+        .stock-status {
+            margin-bottom: 25px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stock-alert {
+            color: #A52A2A; /* Royal deep red for urgency */
+        }
+
+        .stock-low {
+            color: var(--accent-gold);
+        }
+
+        .stock-in {
+            color: var(--emerald-green);
+        }
+
+        /* Responsive Layout styling */
+        @media (max-width: 992px) {
+            .product-page {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 0;
+            }
+            
+            .main-image-display {
+                height: 500px;
+            }
+
+            .product-details h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-gallery {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+
+            .thumbnail-list {
+                flex-direction: row;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .thumb {
+                width: 60px;
+                height: 80px;
+            }
+
+            .main-image-display {
+                height: 400px;
+            }
+
+            .product-details h1 {
+                font-size: 2.2rem;
+            }
+
+            .price-tag {
+                font-size: 1.6rem;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="announcement-content">
+                <span><i class="fas fa-truck"></i> Free Shipping Above ₹999</span>
+                <span><i class="fas fa-shield-alt"></i> Secure Payments</span>
+                <span><i class="fas fa-headset"></i> Support: support@mystique.com</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header" id="header">
+        <div class="container header-container">
+            <!-- Left: Logo -->
+            <div class="header-left">
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.png" alt="Mystique Boutique Logo" class="brand-logo">
+                </a>
+            </div>
+
+            <!-- Center: Navigation -->
+            <div class="header-center">
+                <nav class="main-nav">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li class="has-mega">
+                            <a href="category.html?type=saree">Sarees</a>
+                            <div class="mega-menu">
+                                <div class="container mega-container">
+                                    <div class="mega-column">
+                                        <h3>By Fabric</h3>
+                                        <ul>
+                                            <li><a href="category.html?type=saree&material=Silk">Pure Silk</a></li>
+                                            <li><a href="category.html?type=saree&material=Cotton">Pure Cotton</a></li>
+                                            <li><a href="category.html?type=saree&material=Banarasi">Banarasi</a></li>
+                                            <li><a href="category.html?type=saree&material=Linen">Linen</a></li>
+                                            <li><a href="category.html?type=saree&material=Tussar">Tussar Silk</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-column">
+                                        <h3>Special Weaves</h3>
+                                        <ul>
+                                            <li><a href="category.html?type=saree&material=Mangalagiri Silk">Mangalagiri Silk</a></li>
+                                            <li><a href="category.html?type=saree&material=Mangalagiri Cotton">Mangalagiri Cotton</a></li>
+                                            <li><a href="category.html?type=saree&material=Kalamkari Silk">Kalamkari Silk</a></li>
+                                            <li><a href="category.html?type=saree&material=Kalamkari Cotton">Kalamkari Cotton</a></li>
+                                            <li><a href="category.html?type=saree&material=Tissue">Tissue Saree</a></li>
+                                            <li><a href="category.html?type=saree&material=Kota">Kota Doria</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-column">
+                                        <div class="mega-promo">
+                                            <img src="images/products/banarasi_blue_17_0.jpeg" alt="Royal Collection">
+                                            <div>
+                                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 10px; color: var(--primary-green);">The Royal Loom</h4>
+                                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 15px; line-height: 1.4;">Explore handcrafted luxury sarees curated from traditional weavers across India.</p>
+                                                <a href="category.html?type=saree" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.75rem;">View All</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-mega">
+                            <a href="category.html?type=jewellery">Jewellery</a>
+                            <div class="mega-menu">
+                                <div class="container mega-container">
+                                    <div class="mega-column">
+                                        <h3>By Style</h3>
+                                        <ul>
+                                            <li><a href="category.html?type=jewellery&material=Antique">Antique Jewellery</a></li>
+                                            <li><a href="category.html?type=jewellery&material=Temple">Temple Collection</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-column">
+                                        <h3>By Category</h3>
+                                        <ul>
+                                            <li><a href="category.html?type=jewellery&material=Necklace">Necklaces</a></li>
+                                            <li><a href="category.html?type=jewellery&material=Bangles">Bangles & Cuffs</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-column">
+                                        <div class="mega-promo">
+                                            <img src="images/products/j.jpeg" alt="Royal Jewels">
+                                            <div>
+                                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 10px; color: var(--primary-green);">Heritage Jewels</h4>
+                                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 15px; line-height: 1.4;">Finest handcrafted designs of gold, antique pearls, and temple accents.</p>
+                                                <a href="category.html?type=jewellery" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.75rem;">View All</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Right: Search & Icons -->
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search...">
+                    <i class="fas fa-search" onclick="performSearch()"></i>
+                </div>
+                <a href="wishlist.html" class="header-icon">
+                    <i class="far fa-heart"></i>
+                    <span class="count" id="wishlist-count">0</span>
+                </a>
+                <a href="cart.html" class="header-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="count" id="cart-count">0</span>
+                </a>
+                <a href="login.html" class="header-icon"><i class="far fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-page" id="product-root">
+            <!-- Content injected by product.js logic -->
+        </div>
+
+        <section class="suggested-section">
+            <h2 class="text-center mb-60">Complete the Look</h2>
+            <div class="product-grid" id="suggested-products">
+                <!-- Suggested products injected -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="images/icons/logo.png" alt="Mystique Boutique" class="brand-logo footer-logo">
+                </a>
+                <p>Curating the finest in modern Indian luxury fashion. Elegance in every thread.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="category.html">Collections</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Support</h3>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Exchange</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Join the Elite</h3>
+                <p>Subscribe to receive exclusive offers and styling tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Mystique Boutique. All Rights Reserved. Crafted with passion.</p>
+            </div>
+        </div>
+    </footer>    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = products.find(p => p.id === productId);
+
+            if (product) {
+                renderProduct(product);
+                renderSuggested(product);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        function renderProduct(p) {
+            const root = document.getElementById('product-root');
+            
+            // Calculate rating stars
+            const fullStars = Math.floor(p.rating || 5);
+            const halfStar = (p.rating || 5) % 1 >= 0.5 ? 1 : 0;
+            const emptyStars = 5 - fullStars - halfStar;
+            let starHtml = '';
+            for (let i = 0; i < fullStars; i++) starHtml += '<i class="fas fa-star"></i>';
+            if (halfStar) starHtml += '<i class="fas fa-star-half-alt"></i>';
+            for (let i = 0; i < emptyStars; i++) starHtml += '<i class="far fa-star"></i>';
+
+            // Stock HTML
+            const stock = p.stock !== undefined ? p.stock : 10;
+            let stockHtml = '';
+            if (stock <= 3) {
+                stockHtml = `<div class="stock-status stock-alert"><i class="fas fa-exclamation-circle"></i> Only ${stock} left in stock - order soon!</div>`;
+            } else if (stock <= 5) {
+                stockHtml = `<div class="stock-status stock-low"><i class="fas fa-info-circle"></i> Low stock: only ${stock} left</div>`;
+            } else {
+                stockHtml = `<div class="stock-status stock-in"><i class="fas fa-check-circle"></i> In Stock (${stock} available)</div>`;
+            }
+
+            const images = p.images && p.images.length > 0 ? p.images : [p.image, p.hoverImage];
+            const thumbnailsHtml = images.map((img, index) => `
+                <img src="${img}" class="thumb ${index === 0 ? 'active' : ''}" alt="Thumb ${index + 1}">
+            `).join('');
+
+            root.innerHTML = `
+                <div class="product-gallery">
+                    <div class="thumbnail-list">
+                        ${thumbnailsHtml}
+                    </div>
+                    <div class="main-image-display">
+                        <img src="${p.image}" id="main-disp" alt="${p.name}">
+                    </div>
+                </div>
+                <div class="product-details" data-reveal="right">
+                    <h4>${p.subcategory} | ${p.material}</h4>
+                    <h1>${p.name}</h1>
+
+                    <div class="product-rating">
+                        <div class="rating-stars">${starHtml}</div>
+                        <span class="rating-count">(${p.reviews || 0} customer reviews)</span>
+                    </div>
+
+                    <div class="price-tag">
+                        ₹${p.price.toLocaleString()}
+                        ${p.originalPrice ? `<span class="price-old">₹${p.originalPrice.toLocaleString()}</span>` : ''}
+                    </div>
+
+                    ${stockHtml}
+
+                    <p class="desc-text">${p.description || 'A masterpiece of traditional Indian weaving, this piece embodies the regal spirit of the heritage. Crafted with precision and an eye for timeless elegance, it is designed for those who appreciate the finer things in life.'}</p>
+                    
+                    <div class="quantity-selector">
+                        <span class="quantity-label">Quantity</span>
+                        <div class="qty-input-wrapper">
+                            <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                            <input type="number" id="prod-qty" class="qty-input" value="1" min="1" readonly>
+                            <button class="qty-btn" onclick="updateQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="meta-info">
+                        <div class="meta-item">
+                            <strong>Colour</strong>
+                            <span>${p.colorDetails || p.color}</span>
+                        </div>
+                        ${p.category !== 'Jewellery' ? `
+                        <div class="meta-item">
+                            <strong>Fabric</strong>
+                            <span>${p.material}</span>
+                        </div>
+                        ` : ''}
+                        <div class="meta-item">
+                            <strong>Care Instructions</strong>
+                            <span>${p.careInstruction || 'Dry clean only.'}</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Shipping</strong>
+                            <span>Ships in 3-5 business days. International shipping available.</span>
+                        </div>
+                    </div>
+
+                    <div class="product-actions-btn">
+                        <button class="btn btn-primary" onclick="addToCart('${p.id}')">ADD TO BAG</button>
+                        <button class="btn btn-outline" onclick="addToWishlist('${p.id}')"><i class="far fa-heart"></i> WISHLIST</button>
+                    </div>
+                </div>
+            `;
+
+            // Thumb logic
+            document.querySelectorAll('.thumb').forEach(t => {
+                t.addEventListener('click', (e) => {
+                    document.getElementById('main-disp').src = e.target.src;
+                    document.querySelectorAll('.thumb').forEach(th => th.classList.remove('active'));
+                    e.target.classList.add('active');
+                });
+            });
+
+            // Trigger scroll reveal logic
+            if (typeof initScrollReveal === 'function') {
+                initScrollReveal();
+            }
+        }
+
+        function renderSuggested(p) {
+            const container = document.getElementById('suggested-products');
+            // If saree, suggest jewellery. If jewellery, suggest saree.
+            const type = p.id.startsWith('sar') ? 'Jewellery' : 'Sarees';
+            const suggested = products.filter(item => item.category === type).slice(0, 4);
+
+            container.innerHTML = suggested.map(prod => `
+                <div class="product-card">
+                    <div class="product-image-container" onclick="window.location.href='product.html?id=${prod.id}'" style="cursor:pointer;">
+                        <img src="${prod.image}" alt="${prod.name}">
+                        <div class="product-actions" onclick="event.stopPropagation();">
+                            <button onclick="addToWishlist('${prod.id}')"><i class="far fa-heart"></i></button>
+                            <button onclick="addToCart('${prod.id}')"><i class="fas fa-shopping-bag"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">${prod.subcategory}</p>
+                        <h3 class="product-name"><a href="product.html?id=${prod.id}">${prod.name}</a></h3>
+                        <p class="product-price">₹${prod.price.toLocaleString()}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            if (window.cartManager) {
+                const qty = parseInt(document.getElementById('prod-qty').value);
+                window.cartManager.addItem(id, qty);
+            }
+        }
+
+        function updateQty(delta) {
+            const input = document.getElementById('prod-qty');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        function addToWishlist(id) {
+            if (window.cartManager) {
+                window.cartManager.addWishlist(id);
+            }
+        }
+    </script>
+</body>
+</html>

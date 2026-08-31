@@ -1,0 +1,34 @@
+[
+  {
+    "id": "user-admin",
+    "name": "Mystique Admin",
+    "email": "admin@mystique.com",
+    "passwordHash": "$2a$10$YwibdlNY2pYiCweGV/gk5.x3LH0VxCHdELvxBUL9FZeBurZeO5Iwi",
+    "role": "admin",
+    "createdAt": "2026-06-29T17:37:28.322Z"
+  },
+  {
+    "id": "user-temp-admin",
+    "name": "Temp Admin",
+    "email": "temp_admin@mystique.com",
+    "passwordHash": "$2a$10$YwibdlNY2pYiCweGV/gk5.x3LH0VxCHdELvxBUL9FZeBurZeO5Iwi",
+    "role": "admin",
+    "createdAt": "2026-06-29T18:00:00.000Z"
+  },
+  {
+    "id": "user-1782754648391",
+    "name": "Test User",
+    "email": "testuser@example.com",
+    "passwordHash": "$2a$10$zr1ItaXSedM6IN/61JdvZeJa9itBVNfycr32/vDhLuTqJ7RRwhp8.",
+    "role": "user",
+    "createdAt": "2026-06-29T17:37:28.391Z"
+  },
+  {
+    "id": "user-1782762600437",
+    "name": "Pawan Allan",
+    "email": "PAWANFUZZIE@GMAIL.COM",
+    "passwordHash": "$2a$10$Eu2tu62R8HbjFRzwENtGdOjqOkpga2WRANNmjPc4Tk0opmbmp5she",
+    "role": "user",
+    "createdAt": "2026-06-29T19:50:00.437Z"
+  }
+]
